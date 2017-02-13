@@ -4,9 +4,55 @@
 
 **General questions**
 
-Q: When I compile sysstat, it fails with the following message: `make: msgfmt: Command not found`.  
+Q: When I compile sysstat, it fails with the following message: `make: msgfmt: Command not found`  
 Q: When I try to compile sysstat, it fails and says it cannot find some include files.  
 Q: I don't understand why sysstat displays the time sometimes as `HH:MM:SS` and sometimes as `HH:MM:SS AM/PM`...
+
+**Questions related to sar, sadc and sadf**
+
+Q: The sar command complains with the following message: `Invalid system activity file: ...`  
+Q: The sar command complains with the following message: `Cannot append data to that file (...)`  
+Q: The sar command complains with the following message: `Inconsistent input data`  
+Q: I get the following error message when I try to run sar: `Cannot open /var/log/sa/sa30: No such file or directory`  
+Q: Are sar daily data files fully compatible with Sun Solaris format sar files?  
+Q. I have some trouble running sar on my SMP box. My server crashes with a kernel oops.  
+Q: The `Average:` results from the sar command are just rubbish...  
+Q: My database (e.g. MySQL) doesn't appear to understand the time zone displayed by 'sadf -d'...  
+Q: I tried to use options -s and -e with sadf. Unfortunately, I have nothing displayed at all.  
+Q: I cannot see all my disks when I use the sar -d command...  
+Q: Do you know a tool which can graphically plot the data collected by sar?  
+Q: When I launch sadc, I get the error message: `flock: Resource temporarily unavailable`  
+Q: How should I run sysstat / sar so that I get a reading for `00:00:00`?  
+Q: The sar command complains with the following message: `Requested activities not available in file ...`  
+Q: Does sar need a lot of resources to run?  
+Q: Are the measurements gathered by sadc cumulative or instantaneous?  
+Q: Some fields are always displayed as `0.00` when I use the `sar -d` command.  
+Q: The sar command complains with the following message: `Requested activities not available`  
+Q: How can I keep sar data for more than one month?  
+Q: How can I load sar data into an Oracle database for performance analysis and capacity planning?  
+Q: The sar command displays some weird output values...  
+Q: What happened to sar's options -h, -H, -x and -X?  
+Q: What is the exact meaning of the `count` parameter for sar and sadc?  
+Q: Why doesn't sar deal with sub-second sampling/monitoring?  
+Q: Is it possible to save only some specific activities in my daily data files? It would help to make `saXX` files take less space on disk...  
+
+**Questions related to iostat**
+
+Q: I can't see all my disks when I use the iostat command...  
+Q: iostat -x doesn't report disk I/O statistics...  
+Q: Why can't iostat display extended statistics for partitions with 2.6.x kernels?  
+Q: I don't understand the output of iostat. It doesn't match what I expect it to be...  
+Q: Why values displayed by iostat are so different in the first report from those displayed in subsequent ones?  
+Q: iostat -x displays huge numbers for some fields...  
+
+**Questions related to pidstat**
+
+Q: pidstat -d doesn't report task I/O statistics...  
+Q: The pidstat command complains with the following message: `Requested activities not available`
+Q: pidstat doesn't display statistics for process (task) _xyz_...  
+Q: I noticed that the total CPU utilization for threads running on an individual CPU can exceed 100%...  
+
+---
 
 ### General questions
 
