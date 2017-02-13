@@ -48,7 +48,7 @@ Q: iostat -x displays huge numbers for some fields...
 **Questions related to pidstat**
 
 Q: pidstat -d doesn't report task I/O statistics...  
-Q: The pidstat command complains with the following message: `Requested activities not available`
+Q: The pidstat command complains with the following message: `Requested activities not available`  
 Q: pidstat doesn't display statistics for process (task) _xyz_...  
 Q: I noticed that the total CPU utilization for threads running on an individual CPU can exceed 100%...  
 
@@ -127,3 +127,121 @@ Moyenne:          all      0,24      0,00     89,64      0,00     10,12
 ```
 As you can notice, the time format but also the date, the decimal point, and
 even some words (like "Average") have changed according to the specified locale.
+
+---
+### Questions related to sar, sadc and sadf
+
+Q: The sar command complains with the following message:
+```
+Invalid system activity file: ...
+```
+A: You are trying to use a file which is not a system activity file, or whose format is no longer compatible with that of files created by current version of sar.
+If you were trying to use the standard system activity files located in the
+`/var/log/sa` directory then the solution is easy: just log in as root and
+remove by hand all the files located in the `/var/log/sa` directory:
+```
+# rm /var/log/sa/sa??
+```
+If you are using sysstat 11.1.1 and later, you can also use the sadf command
+to convert an old system activity binary datafile (version 9.1.6 and later) to
+current up-to-date format. Use the following syntax:
+```
+$ sadf -c old_datafile > new_datafile
+```
+Note: Starting with sysstat version 8.1.1 and later, it is possible to
+know which version of sar or sadc has been used to create a data file.
+Just enter the following command:
+```
+$ sadf -H /your/datafile | grep sysstat
+File created using sar/sadc from sysstat version 8.1.7
+```
+
+---
+Q: The sar command complains with the following message:
+```
+Cannot append data to that file (...)
+```
+A: The internal structure of the data file does not allow sar to append
+data to it. The data file may come from another machine, or the components
+of the current box, such as the number of processors, may have changed.
+Use another data file, or delete the current daily data file, and try again.  
+With sysstat version 10.1.3 and later, it is now possible to append data
+to a data file even if the number of processors has changed. But first,
+you have to make the data file aware of this change by inserting a restart
+mark (this is typically done when sadc is called at system restart). You
+can then append data to the data file as usual.
+
+---
+Q: The sar command complains with the following message:
+```
+Inconsistent input data
+```
+A: This error message means that sadc (the system activity data collector that
+sar is using) is not consistent with the sar command. In most cases this is
+because the sar and sadc commands do not belong to the same release of the
+sysstat package. Remember that sar may search for sadc in predefined
+directories (`/usr/local/lib/sa`, `/usr/lib/sa`, ...) before looking in the
+current directory!  
+With sysstat version 11.1.5 and later, enter `sar --sadc`
+to determine which data collector is called by sar.
+
+---
+Q: I get the following error message when I try to run sar:
+```
+Cannot open /var/log/sa/sa30: No such file or directory
+```
+A: Please read the sar(1) manual page! Daily data files are created by default
+in the `/var/log/sa` directory using the data collector (sadc) or using
+option -o with sar. Once they are created, sar can display statistics
+saved in those files.  
+But sar can also display statistics collected "on the fly": Just enter
+the proper options on the command line to indicate which statistics are
+to be displayed, and also specify `interval` and `count` numbers, e.g.:
+```
+# sar 2 5       --> will report CPU utilization every two seconds, five times.
+# sar -n DEV 3  --> will report network device utilization every 3 seconds, in an infinite loop.
+```
+
+---
+Q: Are sar daily data files fully compatible with Sun Solaris format
+sar files?
+
+
+A: No, the format of the binary data files created by sysstat's sar command
+is not compatible with formats from other Unixes, because it contains
+data which are closely linked to Linux.  
+For the same reason, sysstat cannot work on platforms other than Linux...
+
+---
+Q: I have some trouble running sar on my SMP box. My server crashes
+with a kernel oops:
+```
+Feb 17 04:05:00 bolums1 kernel: Unable to handle kernel paging request at virtual address fffffc1c
+Feb 17 04:05:00 bolums1 kernel: current->tss.cr3 = 19293000, %cr3 = 19293000
+Feb 17 04:05:00 bolums1 kernel: *pde = 0026b067
+Feb 17 04:05:00 bolums1 kernel: *pte = 00000000
+Feb 17 04:05:00 bolums1 kernel: Oops: 0000
+Feb 17 04:05:00 bolums1 kernel: CPU:    0
+Feb 17 04:05:00 bolums1 kernel: EIP:
+<...>
+```
+A: The trouble you have is triggered by a Linux kernel bug, not a sysstat
+one... The best solution is to upgrade your kernel to the latest stable
+release.  
+Also, if you cannot upgrade your box, try to configure sysstat with the
+SMP race workaround:
+```
+$ ./configure --enable-smp-race
+```
+or answer 'y' to the question:
+```
+"Linux SMP race in serial driver workaround? (y/n) [--enable-smp-race]"
+```
+if you use the Interactive Configuration script (iconfig).  
+Indeed, we found that 2.2.x kernels (with x <= 15) have an SMP race
+condition, which the sar command may trigger when it reads the
+`/proc/tty/driver/serial` file.  
+Note: Option `--enable-smp-race` was removed in sysstat version 9.1.4.
+Anyway you don't run a kernel 2.2.x any more, do you?
+
+---
