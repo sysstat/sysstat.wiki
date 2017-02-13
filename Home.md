@@ -68,7 +68,7 @@ $ ./configure --disable-nls
 ```
 or answer 'y' (for "yes") to the question  
 ```
-"Disable National Language Support (NLS)? (y/n) [--disable-nls]"
+Disable National Language Support (NLS)? (y/n) [--disable-nls]
 ```
 if you use the Interactive Configuration script (_iconfig_),
 then compile sysstat as usual (make ; make install).
@@ -235,7 +235,7 @@ $ ./configure --enable-smp-race
 ```
 or answer 'y' to the question:
 ```
-"Linux SMP race in serial driver workaround? (y/n) [--enable-smp-race]"
+Linux SMP race in serial driver workaround? (y/n) [--enable-smp-race]
 ```
 if you use the Interactive Configuration script (iconfig).  
 Indeed, we found that 2.2.x kernels (with x <= 15) have an SMP race
@@ -243,5 +243,96 @@ condition, which the sar command may trigger when it reads the
 `/proc/tty/driver/serial` file.  
 Note: Option `--enable-smp-race` was removed in sysstat version 9.1.4.
 Anyway you don't run a kernel 2.2.x any more, do you?
+
+---
+Q: The `Average:` results from the sar command are just rubbish, e.g.:
+```
+ 11:00:00 AM       CPU     %user     %nice   %system     %idle
+ 11:10:00 AM       all      0.54      0.00      0.89     98.57
+ 11:20:01 AM       all      3.02      8.05     22.85     66.08
+ 11:30:01 AM       all      8.15      0.00      2.31     89.54
+ 11:40:01 AM       all      8.03      0.00      2.42     89.55
+ 11:50:01 AM       all     16.04      0.00      2.81     81.16
+ 12:00:00 PM       all     21.11      0.00      3.23     75.66
+ 03:40:01 PM       all    100.01    100.01    100.01      0.00
+ 04:40:00 PM       all    100.00      0.00    100.00      0.00
+ 04:50:00 PM       all      5.87      0.00      1.26     92.87
+ 05:00:00 PM       all      4.70      0.00      1.48     93.82
+ 05:10:00 PM       all      4.93      0.00      1.29     93.78
+ Average:          all    100.22    100.20    100.13      0.00
+```
+A: Your sar command was not installed properly. Whenever your computer
+is restarted (as it is the case here between `12:00:00 PM` and `03:40:01 PM`),
+the `sysstat` shell script must be called by the system, so that the
+LINUX RESTART message can be inserted into the daily data file, indicating
+that the relevant kernel counters have been reinitialized...  
+You can install the `sysstat` script by hand in the relevant startup
+directory, or you can ask sysstat to do it for you during configuration
+stage by entering:
+```
+$ ./configure --enable-install-cron
+```
+Or you can answer 'y' to the question:
+```
+Set crontab to start sar automatically? (y/n) [--enable-install-cron]
+```
+if you use the Interactive Configuration script (iconfig).  
+Then compile sysstat as usual and run 'make install' as the last stage.
+
+---
+Q: My database (e.g. MySQL) doesn't appear to understand the time zone
+displayed by 'sadf -d'...
+
+
+A: The format includes the timezone detail in the output. This is to make
+sure it is communicated clearly that UTC is how the data is always
+converted and printed. Moreover we don't depend on the TZ environment
+variable and we don't have some data converted to a different timezone
+for any reason, known or unknown.  
+When you deal with raw accounting data you always want it in UTC.
+Of course, you want it to all be the same when loading into a database.
+If your database can't deal with timezones, you should write a short script
+to strip the "UTC" characters from the data being loaded into the database.
+
+---
+Q: I tried to use options -s and -e with sadf. Unfortunately, I have
+nothing displayed at all.
+
+
+A: This is because no data belong to the specified time interval!
+The time specified with options -s and -e is now always considered as
+being given in local time to be consistent with sar default output.
+Remember that timestamps are displayed by sadf in UTC (Coordinated
+Universal Time) by default. Use option -T to tell sadf to display them
+in local time.
+
+---
+Q: I cannot see all my disks when I use the sar -d command...
+
+
+A: See question "I can't see all my disks when I use the iostat command" below.
+
+---
+Q: Do you know a tool which can graphically plot the data collected by sar?
+
+
+A: You can now draw graphs with sysstat's standard tools!
+SVG (Scalable Vector Graphics) is a new output format that has been added to
+sadf in sysstat version 11.3.1. Read sadf(1) manual page to learn some more
+about this new format.  
+There are other tools lying around on the internet that you can use with older
+sysstat versions. I haven't tested all of them and there must still be some
+way for improvement...  First, some of them are included in the sysstat
+package: isag (a Perl script) or sargraph (a shell script).
+You can also find: kSar, sarvant, sar2gp, loadgraph, SysStat Charts, sarplot...  
+[rrd.cgi](http://haroon.sis.utoronto.ca/rrd/scripts/) is a perl front-end for
+rrdtool and can be used to make some graphs (see a demo [here](http://haroon.sis.utoronto.ca/perl/rrd.cgi/sar_stats/)).  
+[sysstat_mail_report](https://github.com/desbma/sysstat_mail_report) is a script
+that automatically generates and sends an email report every day/week/month
+with graphs generated from sysstat data.  
+I've also heard of commercial tools which use sysstat: PerfMan comes to mind,
+among others.  
+If you find others which you think are of real interest, please let me know
+so that I can update this list.
 
 ---
