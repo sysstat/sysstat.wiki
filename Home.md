@@ -369,9 +369,9 @@ sa1 or even the script used to insert a RESTART message when the machine is
 rebooted).  
 NB: If the sar command complains with the error message:
 ```
-"Requested activities not available" (without mentioning "in file"),
+Requested activities not available
 ```
-then see question 2.17 below.
+(without mentioning `in file`), then see question 2.17 below.
 
 ---
 2.14. Does sar need a lot of resources to run?
