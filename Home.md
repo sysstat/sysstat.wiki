@@ -394,3 +394,23 @@ number of days: see the COMPRESSAFTER parameter in the `/etc/sysconfig/sysstat`
 configuration file.
 
 ---
+2.15. Are the measurements gathered by sadc cumulative or instantaneous values?
+
+
+A: Each counter maintained by the kernel is cumulative since system boot. As a
+consequence the measurements gathered by sadc are cumulative values.
+Moreover all per-second statistics displayed by sar are average values on the
+given time interval. So the value for counter foo at time T is calculated as:
+```
+foo/s = [foo(T) - foo(T-dt)] / dt
+```
+where dt is the interval given on the command line.
+
+---
+2.16. Some fields are always displayed as 0.00 when I use the sar -d
+command.
+
+
+A: See question 3.2 below.
+
+---
