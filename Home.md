@@ -649,3 +649,50 @@ number of I/Os currently in progress (it is incremented as requests are
 submitted, and decremented as they finish).
 To (temporarily) fix the problem, you should reboot your system to reset the
 counters in `/proc/{partitions,diskstats}`.
+
+---
+### 4. Questions related to pidstat
+
+4.1. pidstat -d doesn't report task I/O statistics...
+
+
+A: For pidstat -d to be able to report I/O statistics for tasks, you need
+a recent Linux kernel (2.6.20 or later) with the option
+CONFIG_TASK_IO_ACCOUNTING compiled in.
+
+---
+4.2. The pidstat command complains with the following message:
+```
+Requested activities not available
+```
+A: This message is displayed when the pidstat command is unable to display
+the statistics you have requested. This may happen when you try to display
+statistics for child processes (option -T CHILD) because all options of
+pidstat don't necessarily work for child processes. Read the manual page
+to know which statistics are available for child processes.
+
+---
+4.3. pidstat doesn't display statistics for process (task) _xyz_...
+
+
+A: This must be because pidstat only displays statistics for active tasks
+by default. If you don't use option -p on the command line, then pidstat
+will display only tasks with non-zero statistics. For example, `pidstat -u`
+will display only tasks that have actually used some CPU resources since
+system startup. You should enter `pidstat -u -p ALL` to make sure that all
+the processes are listed in the report.
+
+---
+4.4. I noticed that the total CPU utilization for threads running on
+an individual CPU can exceed 100%...
+
+
+A: The CPU number displayed by pidstat is the CPU to which the task is attached
+when the statistics are actually displayed. This doesn't mean that the task
+has spent its whole interval of time attached to it. Hence the CPU ressource
+used by a thread on an interval of time as displayed by pidstat may have
+concerned several processors.
+
+---
+Sebastien Godard (sysstat <at> orange.fr) is the author and the current
+maintainer of this package.
