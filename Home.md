@@ -15,7 +15,6 @@ Q: The sar command complains with the following message: `Cannot append data to 
 Q: The sar command complains with the following message: `Inconsistent input data`  
 Q: I get the following error message when I try to run sar: `Cannot open /var/log/sa/sa30: No such file or directory`  
 Q: Are sar daily data files fully compatible with Sun Solaris format sar files?  
-Q. I have some trouble running sar on my SMP box. My server crashes with a kernel oops.  
 Q: The `Average:` results from the sar command are just rubbish...  
 Q: My database (e.g. MySQL) doesn't appear to understand the time zone displayed by 'sadf -d'...  
 Q: I tried to use options -s and -e with sadf. Unfortunately, I have nothing displayed at all.  
@@ -213,38 +212,6 @@ data which are closely linked to Linux.
 For the same reason, sysstat cannot work on platforms other than Linux...
 
 ---
-Q: I have some trouble running sar on my SMP box. My server crashes
-with a kernel oops:
-```
-Feb 17 04:05:00 bolums1 kernel: Unable to handle kernel paging request at virtual address fffffc1c
-Feb 17 04:05:00 bolums1 kernel: current->tss.cr3 = 19293000, %cr3 = 19293000
-Feb 17 04:05:00 bolums1 kernel: *pde = 0026b067
-Feb 17 04:05:00 bolums1 kernel: *pte = 00000000
-Feb 17 04:05:00 bolums1 kernel: Oops: 0000
-Feb 17 04:05:00 bolums1 kernel: CPU:    0
-Feb 17 04:05:00 bolums1 kernel: EIP:
-<...>
-```
-A: The trouble you have is triggered by a Linux kernel bug, not a sysstat
-one... The best solution is to upgrade your kernel to the latest stable
-release.  
-Also, if you cannot upgrade your box, try to configure sysstat with the
-SMP race workaround:
-```
-$ ./configure --enable-smp-race
-```
-or answer 'y' to the question:
-```
-Linux SMP race in serial driver workaround? (y/n) [--enable-smp-race]
-```
-if you use the Interactive Configuration script (iconfig).  
-Indeed, we found that 2.2.x kernels (with x <= 15) have an SMP race
-condition, which the sar command may trigger when it reads the
-`/proc/tty/driver/serial` file.  
-Note: Option `--enable-smp-race` was removed in sysstat version 9.1.4.
-Anyway you don't run a kernel 2.2.x any more, do you?
-
----
 Q: The `Average:` results from the sar command are just rubbish, e.g.:
 ```
  11:00:00 AM       CPU     %user     %nice   %system     %idle
@@ -336,3 +303,14 @@ If you find others which you think are of real interest, please let me know
 so that I can update this list.
 
 ---
+Q: When I launch sadc, I get the error message:
+```
+flock: Resource temporarily unavailable
+```
+A: You are launching sadc using -L option. With this option, sadc tries to
+get an exclusive lock on the output file. The above error message indicates
+that another sadc process was running and had already locked the same output
+file. Stop all sadc instances and try again.
+
+---
+
