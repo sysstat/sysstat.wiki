@@ -694,5 +694,5 @@ used by a thread on an interval of time as displayed by pidstat may have
 concerned several processors.
 
 ---
-Sebastien Godard (sysstat <at> orange.fr) is the author and the current
+Sebastien Godard (sysstat at orange dot fr) is the author and the current
 maintainer of this package.
