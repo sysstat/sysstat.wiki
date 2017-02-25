@@ -492,7 +492,7 @@ their manual page to learn some more about their respective options.
 
 A: For sadc, `count` is the number of data samples collected.  
 For sar, `count` is the number of records to display (a record contains
-the average values for counters over the given time interval - See 2.16).
+the average values for counters over the given time interval - See 2.15).
 
 
 Starting with an empty file `datafile`:
@@ -509,3 +509,143 @@ of data samples pre-existing in the data file. If the file is empty
 when first running sadc then the above is true.
 
 ---
+2.23. Why doesn't sar deal with sub-second sampling/monitoring?
+
+
+A: There are two reasons for sar to not handle sub-second intervals:
+
+
+1) This is not sar's purpose. sar has been created to give the
+sys admin a global overview of its machine daily utilization so
+that when a problem happens, he has a benchmark and can compare
+the statistics gathered by sar with those saved before. For that
+reason an interval of 10 minutes (which is the default for sar) is
+quite appropriate.
+
+
+2) Because this is just a dumb idea to try to gather a huge amount
+of data on a sub-second interval basis (and sar really collects
+a lot of data). This can be resource-consuming and you are all the
+more prone to have an influence on the data you are retrieving as
+the interval of time is small.
+
+---
+2.24. Is it possible to save only some specific activities in my
+daily data files? It would help to make saXX files take less space
+on disk...
+
+
+A: sadc's option -S followed by a keyword (DISK, SNMP...)  can already
+be used to specify which optional activities are to be collected.
+Without this option, sadc collects a default set of activities (CPU
+activity, memory activity, etc.)  
+Yet it is actually possible to specify explicitly which activities
+should be collected by sadc! You have to use sadc's option -S
+followed by a numerical value corresponding to the activity you want
+to collect (the values are those displayed by sadf -H and preceding
+the activity name in the list of activities). The only limitation
+is CPU activity which is always collected for internal purpose.
+Example: To tell sadc to not collect any activities but CPU, enter:
+```
+$ sadc -S 0
+```
+followed by the other classic options (interval, count, filename...)  
+To tell sadc to collect only CPU and network activities, replace
+`-S 0` with `-S 0 -S 12` (the value 12 corresponds to network activity).
+This way you can tell sadc to collect only the desired activities.
+
+---
+### 3. Questions related to iostat
+
+3.1. I can't see all my disks when I use the iostat command...
+
+
+A: Yes. This is a kernel limit. Old kernels (2.2.x for instance) used to
+maintain stats for the first four devices.  
+The accounting code has changed in 2.4 kernels, and the result may (or
+may not) be better for your system. Indeed, Linux 2.4 maintains the stats
+in a two dimensional array, with a maximum of 16 devices (DK_MAX_DISK
+in the kernel sources). Moreover, if the device major number exceeds
+DK_MAX_MAJOR (whose value also defaults to 16 in the kernel sources),
+then stats for this device will not be collected.  
+So, a solution may be simply to change the values of these limits in
+linux/include/linux/kernel_stat.h and recompile your kernel.
+You should no longer have any problem with post 2.5 kernels, since
+statistics are maintained by the kernel for all the devices.
+In the particular case of iostat, also be sure to use the ALL keyword
+on the command line to display statistical information relating to
+every device, including those that are defined but have never been used
+by the system.
+
+---
+3.2. iostat -x doesn't report disk I/O statistics...
+
+
+A: For `iostat -x` to be able to report extended disk I/O statistics,
+it is better to use a recent version of the Linux kernel (2.6.x).
+Indeed, iostat tries to read data from the `/proc/diskstats` file or
+from the sysfs filesystem for that.  
+But iostat may also be able to display extended statistics with
+older kernels (e.g. 2.4.x) providing that all the necessary
+statistical information is available in the /proc/partitions file,
+which requires that a patch be applied to the kernel (this is
+often done on kernels included in various distros). In recent 2.4.x
+kernels, the /proc/partitions file has all the necessary data
+providing that the kernel has been compiled with CONFIG_BLK_STATS=y.
+
+---
+3.3. Why can't iostat display extended statistics for partitions with
+some 2.6.x kernels?
+
+
+A: Because the kernel maintains these stats only for devices, and not for
+partitions! Here is an excerpt from the document iostats.txt included in
+the kernel source documentation:
+```
+There were significant changes between 2.4 and 2.6 in the I/O subsystem.
+As a result, some statistic information disappeared. The translation from
+a disk address relative to a partition to the disk address relative to
+the host disk happens much earlier.  All merges and timings now happen
+at the disk level rather than at both the disk and partition level as
+in 2.4.  Consequently, you'll see a different statistics output on 2.6 for
+partitions from that for disks.
+```
+Extended I/O statistics for partitions are available again with kernels
+2.6.25 and later.
+
+---
+3.4. I don't understand the output of iostat. It doesn't match what I expect it
+to be...
+
+
+A: By default iostat displays I/O activity in blocks per second. With old
+kernels (i.e. older than 2.4.x) a block is of indeterminate size and therefore
+the displayed values are not useful.  
+With recent kernels (kernels 2.4 and later), iostat is now able to get disk
+activities from the kernel expressed in a number of sectors. If you take a
+look at the kernel code, the sector size is actually allowed to vary although
+I have never seen anything other than 512 bytes.
+
+---
+3.5. Why values displayed by iostat are so different in the first report
+from those displayed in subsequent ones?
+
+
+A: Probably because, as written in the manual page, the first report generated
+by iostat concerns the time since system startup, whereas subsequent ones
+cover only the time since the previous report (that is to say, the interval
+of time entered on the command line).
+
+---
+3.6. iostat -x displays huge numbers for some fields...
+
+
+A: Because of a Linux kernel bug, iostat -x may display huge I/O response times
+(svctm) and a bandwidth utilization (%util) of 100% for some devices. Indeed
+these devices have a value for the field #9 (beginning after the device name)
+in `/proc/{partitions,diskstats}` which is always different from 0, and even
+negative sometimes. Yet this field should go to zero, since it gives the
+number of I/Os currently in progress (it is incremented as requests are
+submitted, and decremented as they finish).
+To (temporarily) fix the problem, you should reboot your system to reset the
+counters in `/proc/{partitions,diskstats}`.
