@@ -2,60 +2,60 @@
 
 ### Table of contents
 
-**General questions**
+**1. General questions**
 
-Q: When I compile sysstat, it fails with the following message: `make: msgfmt: Command not found`  
-Q: When I try to compile sysstat, it fails and says it cannot find some include files.  
-Q: I don't understand why sysstat displays the time sometimes as `HH:MM:SS` and sometimes as `HH:MM:SS AM/PM`...
+1.1. When I compile sysstat, it fails with the following message: `make: msgfmt: Command not found`  
+1.2. When I try to compile sysstat, it fails and says it cannot find some include files.  
+1.3. I don't understand why sysstat displays the time sometimes as `HH:MM:SS` and sometimes as `HH:MM:SS AM/PM`...
 
-**Questions related to sar, sadc and sadf**
+**2. Questions related to sar, sadc and sadf**
 
-Q: The sar command complains with the following message: `Invalid system activity file: ...`  
-Q: The sar command complains with the following message: `Cannot append data to that file (...)`  
-Q: The sar command complains with the following message: `Inconsistent input data`  
-Q: I get the following error message when I try to run sar: `Cannot open /var/log/sa/sa30: No such file or directory`  
-Q: Are sar daily data files fully compatible with Sun Solaris format sar files?  
-Q: The `Average:` results from the sar command are just rubbish...  
-Q: My database (e.g. MySQL) doesn't appear to understand the time zone displayed by 'sadf -d'...  
-Q: I tried to use options -s and -e with sadf. Unfortunately, I have nothing displayed at all.  
-Q: I cannot see all my disks when I use the sar -d command...  
-Q: Do you know a tool which can graphically plot the data collected by sar?  
-Q: When I launch sadc, I get the error message: `flock: Resource temporarily unavailable`  
-Q: How should I run sysstat / sar so that I get a reading for `00:00:00`?  
-Q: The sar command complains with the following message: `Requested activities not available in file ...`  
-Q: Does sar need a lot of resources to run?  
-Q: Are the measurements gathered by sadc cumulative or instantaneous?  
-Q: Some fields are always displayed as `0.00` when I use the `sar -d` command.  
-Q: The sar command complains with the following message: `Requested activities not available`  
-Q: How can I keep sar data for more than one month?  
-Q: How can I load sar data into an Oracle database for performance analysis and capacity planning?  
-Q: The sar command displays some weird output values...  
-Q: What happened to sar's options -h, -H, -x and -X?  
-Q: What is the exact meaning of the `count` parameter for sar and sadc?  
-Q: Why doesn't sar deal with sub-second sampling/monitoring?  
-Q: Is it possible to save only some specific activities in my daily data files? It would help to make `saXX` files take less space on disk...  
+2.1. The sar command complains with the following message: `Invalid system activity file: ...`  
+2.2. The sar command complains with the following message: `Cannot append data to that file (...)`  
+2.3. The sar command complains with the following message: `Inconsistent input data`  
+2.4. I get the following error message when I try to run sar: `Cannot open /var/log/sa/sa30: No such file or directory`  
+2.5. Are sar daily data files fully compatible with Sun Solaris format sar files?  
+2.6 The `Average:` results from the sar command are just rubbish...  
+2.7. My database (e.g. MySQL) doesn't appear to understand the time zone displayed by 'sadf -d'...  
+2.8. I tried to use options -s and -e with sadf. Unfortunately, I have nothing displayed at all.  
+2.9. I cannot see all my disks when I use the sar -d command...  
+2.10. Do you know a tool which can graphically plot the data collected by sar?  
+2.11. When I launch sadc, I get the error message: `flock: Resource temporarily unavailable`  
+2.12. How should I run sysstat / sar so that I get a reading for `00:00:00`?  
+2.13. The sar command complains with the following message: `Requested activities not available in file ...`  
+2.14. Does sar need a lot of resources to run?  
+2.15. Are the measurements gathered by sadc cumulative or instantaneous?  
+2.16. Some fields are always displayed as `0.00` when I use the `sar -d` command.  
+2.17. The sar command complains with the following message: `Requested activities not available`  
+2.18. How can I keep sar data for more than one month?  
+2.19. How can I load sar data into an Oracle database for performance analysis and capacity planning?  
+2.20. The sar command displays some weird output values...  
+2.21. What happened to sar's options -h, -H, -x and -X?  
+2.22. What is the exact meaning of the `count` parameter for sar and sadc?  
+2.23. Why doesn't sar deal with sub-second sampling/monitoring?  
+2.24. Is it possible to save only some specific activities in my daily data files? It would help to make `saXX` files take less space on disk...  
 
-**Questions related to iostat**
+**3. Questions related to iostat**
 
-Q: I can't see all my disks when I use the iostat command...  
-Q: iostat -x doesn't report disk I/O statistics...  
-Q: Why can't iostat display extended statistics for partitions with 2.6.x kernels?  
-Q: I don't understand the output of iostat. It doesn't match what I expect it to be...  
-Q: Why values displayed by iostat are so different in the first report from those displayed in subsequent ones?  
-Q: iostat -x displays huge numbers for some fields...  
+3.1. I can't see all my disks when I use the iostat command...  
+3.2. iostat -x doesn't report disk I/O statistics...  
+3.3. Why can't iostat display extended statistics for partitions with 2.6.x kernels?  
+3.4. I don't understand the output of iostat. It doesn't match what I expect it to be...  
+3.5. Why values displayed by iostat are so different in the first report from those displayed in subsequent ones?  
+3.6. iostat -x displays huge numbers for some fields...  
 
-**Questions related to pidstat**
+**4. Questions related to pidstat**
 
-Q: pidstat -d doesn't report task I/O statistics...  
-Q: The pidstat command complains with the following message: `Requested activities not available`  
-Q: pidstat doesn't display statistics for process (task) _xyz_...  
-Q: I noticed that the total CPU utilization for threads running on an individual CPU can exceed 100%...  
+4.1. pidstat -d doesn't report task I/O statistics...  
+4.2. The pidstat command complains with the following message: `Requested activities not available`  
+4.3. pidstat doesn't display statistics for process (task) _xyz_...  
+4.4. I noticed that the total CPU utilization for threads running on an individual CPU can exceed 100%...  
 
 ---
 
-### General questions
+### 1. General questions
 
-Q: When I compile sysstat, it fails with the following message:  
+1.1. When I compile sysstat, it fails with the following message:  
 ```
 make: msgfmt: Command not found
 make: ***[locales] Error 127
@@ -76,7 +76,7 @@ Please read the _README-nls_ file included in sysstat source package to learn
 some more about National Language Support.
 
 ---
-Q: When I try to compile sysstat, it fails and says it cannot find some include files:
+1.2. When I try to compile sysstat, it fails and says it cannot find some include files:
 ```
 In file included from /usr/include/bits/errno.h:25,
                  from /usr/include/errno.h:36,
@@ -98,7 +98,7 @@ lrwxrwxrwx   1 root     root            8 May  5 18:31 /usr/src/linux/include/as
 In fact, only the Linux kernel headers should be necessary to be able to compile sysstat.
 
 ---
-Q: I don't understand why sysstat displays the time sometimes as `HH:MM:SS` and sometimes as `HH:MM:SS AM/PM`...  
+1.3. I don't understand why sysstat displays the time sometimes as `HH:MM:SS` and sometimes as `HH:MM:SS AM/PM`...  
   
 A: The time format used by sysstat tools depends on the locale of your system.
 The locale is defined by several environment variables, among which the **LANG**
@@ -128,9 +128,9 @@ As you can notice, the time format but also the date, the decimal point, and
 even some words (like "Average") have changed according to the specified locale.
 
 ---
-### Questions related to sar, sadc and sadf
+### 2. Questions related to sar, sadc and sadf
 
-Q: The sar command complains with the following message:
+2.1. The sar command complains with the following message:
 ```
 Invalid system activity file: ...
 ```
@@ -156,7 +156,7 @@ File created using sar/sadc from sysstat version 8.1.7
 ```
 
 ---
-Q: The sar command complains with the following message:
+2.2. The sar command complains with the following message:
 ```
 Cannot append data to that file (...)
 ```
@@ -171,7 +171,7 @@ mark (this is typically done when sadc is called at system restart). You
 can then append data to the data file as usual.
 
 ---
-Q: The sar command complains with the following message:
+2.3. The sar command complains with the following message:
 ```
 Inconsistent input data
 ```
@@ -185,7 +185,7 @@ With sysstat version 11.1.5 and later, enter `sar --sadc`
 to determine which data collector is called by sar.
 
 ---
-Q: I get the following error message when I try to run sar:
+2.4. I get the following error message when I try to run sar:
 ```
 Cannot open /var/log/sa/sa30: No such file or directory
 ```
@@ -202,7 +202,7 @@ to be displayed, and also specify `interval` and `count` numbers, e.g.:
 ```
 
 ---
-Q: Are sar daily data files fully compatible with Sun Solaris format
+2.5. Are sar daily data files fully compatible with Sun Solaris format
 sar files?
 
 
@@ -212,7 +212,7 @@ data which are closely linked to Linux.
 For the same reason, sysstat cannot work on platforms other than Linux...
 
 ---
-Q: The `Average:` results from the sar command are just rubbish, e.g.:
+2.6. The `Average:` results from the sar command are just rubbish, e.g.:
 ```
  11:00:00 AM       CPU     %user     %nice   %system     %idle
  11:10:00 AM       all      0.54      0.00      0.89     98.57
@@ -247,7 +247,7 @@ if you use the Interactive Configuration script (iconfig).
 Then compile sysstat as usual and run 'make install' as the last stage.
 
 ---
-Q: My database (e.g. MySQL) doesn't appear to understand the time zone
+2.7. My database (e.g. MySQL) doesn't appear to understand the time zone
 displayed by 'sadf -d'...
 
 
@@ -262,7 +262,7 @@ If your database can't deal with timezones, you should write a short script
 to strip the "UTC" characters from the data being loaded into the database.
 
 ---
-Q: I tried to use options -s and -e with sadf. Unfortunately, I have
+2.8. I tried to use options -s and -e with sadf. Unfortunately, I have
 nothing displayed at all.
 
 
@@ -274,13 +274,13 @@ Universal Time) by default. Use option -T to tell sadf to display them
 in local time.
 
 ---
-Q: I cannot see all my disks when I use the sar -d command...
+2.9. I cannot see all my disks when I use the sar -d command...
 
 
 A: See question "I can't see all my disks when I use the iostat command" below.
 
 ---
-Q: Do you know a tool which can graphically plot the data collected by sar?
+2.10. Do you know a tool which can graphically plot the data collected by sar?
 
 
 A: You can now draw graphs with sysstat's standard tools!
@@ -303,7 +303,7 @@ If you find others which you think are of real interest, please let me know
 so that I can update this list.
 
 ---
-Q: When I launch sadc, I get the error message:
+2.11. When I launch sadc, I get the error message:
 ```
 flock: Resource temporarily unavailable
 ```
@@ -313,7 +313,7 @@ that another sadc process was running and had already locked the same output
 file. Stop all sadc instances and try again.
 
 ---
-Q: I have sysstat setup to run via cron:
+2.12. I have sysstat setup to run via cron:
 ```
 0 * * * * /usr/local/lib/sa/sa1 600 6 &
 ```
@@ -349,4 +349,48 @@ Another possible crontab would be:
 10,20,30,40,50 0 * * * /usr/lib/sa/sa1 1 1
 ```
 ---
+2.13. The sar command complains with the following message:
+```
+Requested activities not available in file ...
+```
+A: This error message means that you are trying to extract non-existent activities
+from the data file. Usually sadc reads all the available activities from the
+system and stores them in the data file. However, to prevent data files from
+taking too much space on disk, some activities must be explicitly set on the
+command line to be read by sadc.  
+To tell sadc that an optional activity should be collected, use switch -S
+followed by the keyword corresponding to that activity (see sadc(8) manual page).
+As of this writing, optional activities are: interrupts, disks, SNMP, IPv6 and
+power management statistics.  
+IMPORTANT NOTE: The list of activities that are saved in a file can no longer
+be modified once the file has been created. So it is important to use the proper
+options the first time sadc is called (whether via a crontab, a script like
+sa1 or even the script used to insert a RESTART message when the machine is
+rebooted).  
+NB: If the sar command complains with the error message:
+```
+"Requested activities not available" (without mentioning "in file"),
+```
+then see question 2.17 below.
 
+---
+2.14. Does sar need a lot of resources to run?
+
+
+A: No, sar doesn't need a lot of CPU to run, nor does it make your system slow,
+contrary to what some people think. In the first place, it only runs every ten
+minutes by default. Secondly, when it does run, it is over and done very
+quickly. Try:
+```
+$ time /usr/lib/sa/sa1
+```
+to verify that for yourself.  
+Nor do you have to be concerned about using up all your disk space.
+sar will use a few hundred kilobytes for a whole day's worth of data, and it
+normally only stores one week worth (this can be configured via the HISTORY
+variable in the `/etc/sysconfig/sysstat` file). It is entirely self limiting.
+Moreover, you can ask sar to compress its datafiles older than a certain
+number of days: see the COMPRESSAFTER parameter in the `/etc/sysconfig/sysstat`
+configuration file.
+
+---
