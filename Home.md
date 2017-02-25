@@ -414,3 +414,98 @@ command.
 A: See question 3.2 below.
 
 ---
+2.17. The sar command complains with the following message:
+```
+Requested activities not available
+```
+A: This error message means that you are trying to display activities that the
+kernel itself is unable to provide.  
+When this error message is displayed while trying to save the data into an
+existing file (`sar -o datafile ...`), this may also be because the target
+file cannot accept the requested activities. In this case, just try to use
+another file or create a new one. See also question 2.13 above.
+
+---
+2.18. How can I keep sar data for more than one month?
+
+
+A: By default sar saves its data in the standard system activity data file,
+the `/var/log/sa/saDD` file, where DD is the current day in the month.
+To prevent sar from overwriting any existing files, just set the variable
+HISTORY in `/etc/sysconfig/sysstat` to the number of days during which data
+must be kept. When this variable has a value greater than 28, sa1 script
+uses a month-by-month directory structure; datafiles are named `YYYYMM/saDD`
+and the script maintains links to these datafiles to mimic the standard
+sar datafile structure. However please note that pre-existing datafiles
+will be deleted as links will be created and replace them.
+Beginning with sysstat version 11.0.0, this tree of directories is no
+longer created. When HISTORY has a value greater than 28, sa1 now calls
+sadc with option -D set, telling it to use `saYYYYMMDD` instead of `saDD`
+as the name for the standard system activity daily data files, where
+YYYY stands for the current year, MM for the current month and DD for
+the current day. All these files are saved in the same directory
+(`/var/log/sa` by default).
+
+---
+2.19. How can I load sar data into an Oracle database for performance
+analysis and capacity planning?
+
+
+A: The simplest way for that is to use sadf (a command included in sysstat
+package) with its option -d. It displays sar data in a format that can
+easily be ingested by a relational database system (fields are separated
+by a semicolon). It should then be easy for a tool like SQL*Loader to
+load the data into the Oracle database.
+
+---
+2.20. The sar command displays some weird CPU values, e.g.:
+```
+10:50:01 AM       CPU     %user     %nice   %system   %iowait     %idle
+11:00:01 AM       all     90.90      0.00      5.17      3.93      0.00
+11:00:01 AM         0     39.40      0.00      2.37      2.07     56.17
+11:00:01 AM         1     29.71      0.00      1.73      1.17     67.39
+11:00:01 AM         2     42.69      0.00      2.34      1.11     53.85
+11:00:01 AM         3     26.24      0.00      1.41      1.61     70.74
+...
+```
+A: Sysstat may have met an overflow condition while reading CPU usage from
+your /proc/stat file. This condition is all the more likely to happen as
+your machine uptime is high and/or there are many processors.
+Sysstat up to version 5.0.6 uses 32-bit integer variables to store CPU usage.
+Then, beginning with version 5.1.1, sysstat has shifted to 64-bit variables,
+which has fixed the problem. So try to upgrade your version of sysstat to
+the latest stable release and check that the problem has gone.  
+Also see question 2.6 above.
+
+---
+2.21. What happened to sar's options -h, -H, -x and -X?
+
+
+A: These old options have been removed from sar because new commands have been
+made available. You should now use the sadf command instead of sar -h or
+sar -H, and the pidstat command instead of sar -x or sar -X. Please read
+their manual page to learn some more about their respective options.
+
+---
+2.22. What is the exact meaning of the `count` parameter for sar and sadc?
+
+
+A: For sadc, `count` is the number of data samples collected.  
+For sar, `count` is the number of records to display (a record contains
+the average values for counters over the given time interval - See 2.16).
+
+
+Starting with an empty file `datafile`:
+```
+sadc datafile 1 6         will write 6 data samples to datafile.
+sar -f datafile 1 6       6 is invalid because there are only 5 intervals.
+```
+Based on the `count` value entered for sadc the "valid" `count` values for
+sar are 1 through 5. Any value greater than 5 for sar will give the
+same output as 5 in this example. So entering `sar -f datafile 1 2000`
+for a file populated with the output of `sadc 1 6 datafile` will give the
+same output as `sar -f datafile 1 5`. Note that it all depends on the number
+of data samples pre-existing in the data file. If the file is empty
+when first running sadc then the above is true.
+
+---
