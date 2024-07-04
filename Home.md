@@ -131,6 +131,25 @@ As you can notice, the time format but also the date, the decimal point, and
 even some words (like "Average") have changed according to the specified locale.
 
 ---
+1.4. What are the units actually used by sysstat commands?
+  
+A: Although sysstat commands use the following abbreviations: kB, MB, etc.
+as part of the metrics names (e.g. `kB_read/s`, `wkB/s`, or even sometimes
+with a lower 'b': `kbmemfree`, `kbavail`...), and the manual pages speak of
+kilobytes, megabytes, etc., we always actually refer to kibibytes (kiB), mebibytes (MiB),...
+A kibibyte is equal to 1024 bytes, and a mebibyte is equal to 1024 kibibytes.
+Metrics names have been defined many years ago. We don't modify them to avoid breaking
+third-party programs parsing sysstat commands' output.. 
+
+---
+1.5. Does sysstat still use odd/even numbers for development/stable versions?
+
+A: No, starting with sysstat versions 12.7.x, sysstat no longer uses odd and even
+version numbers to identify development and stable series. The latest sysstat
+release should always be considered as a stable version that can be used for
+distribution packaging.
+
+---
 ### 2. Questions related to sar, sadc and sadf
 
 2.1. The sar command complains with the following message:
@@ -157,25 +176,6 @@ Just enter the following command:
 $ sadf -H /your/datafile | grep sysstat
 File created using sar/sadc from sysstat version 8.1.7
 ```
-
----
-1.4. What are the units actually used by sysstat commands?
-  
-A: Although sysstat commands use the following abbreviations: kB, MB, etc.
-as part of the metrics names (e.g. `kB_read/s`, `wkB/s`, or even sometimes
-with a lower 'b': `kbmemfree`, `kbavail`...), and the manual pages speak of
-kilobytes, megabytes, etc., we always actually refer to kibibytes (kiB), mebibytes (MiB),...
-A kibibyte is equal to 1024 bytes, and a mebibyte is equal to 1024 kibibytes.
-Metrics names have been defined many years ago. We don't modify them to avoid breaking
-third-party programs parsing sysstat commands' output.. 
-
----
-1.5. Does sysstat still use odd/even numbers for development/stable versions?
-
-A: No, starting with sysstat versions 12.7.x, sysstat no longer uses odd and even
-version numbers to identify development and stable series. The latest sysstat
-release should always be considered as a stable version that can be used for
-distribution packaging.
 
 ---
 2.2. The sar command complains with the following message:
