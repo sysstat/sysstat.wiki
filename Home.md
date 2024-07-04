@@ -6,8 +6,8 @@
 
 1.1. When I compile sysstat, it fails with the following message: `make: msgfmt: Command not found`  
 1.2. When I try to compile sysstat, it fails and says it cannot find some include files.  
-1.3. I don't understand why sysstat displays the time sometimes as `HH:MM:SS` and sometimes as `HH:MM:SS AM/PM`...
-1.4. What are the units actually used by sysstat commands?
+1.3. I don't understand why sysstat displays the time sometimes as `HH:MM:SS` and sometimes as `HH:MM:SS AM/PM`...  
+1.4. What are the units actually used by sysstat commands?  
 1.5. Does sysstat still use odd/even numbers for development/stable versions?
 
 **2. Questions related to sar, sadc and sadf**
